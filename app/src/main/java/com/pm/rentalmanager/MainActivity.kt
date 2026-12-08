@@ -53,7 +53,7 @@ fun PMRentalApp() {
         ){ pad ->
             Box(Modifier.padding(pad).fillMaxSize()) {
                 when(tab) {
-                    0 -> Dashboard(rentals, inv)
+                    0 -> Dashboard(rentals, inv ?: Inventory())
                     1 -> NewRental(rentals, inv ?: Inventory(), onSave={r ->
                         scope.launch { vm.add(r); tab=2 }
                     })
@@ -148,4 +148,4 @@ fun InventoryScreen(inv:Inventory,onSave:(Int,Int)->Unit){
     }
 }
 fun today()=SimpleDateFormat("yyyy-MM-dd",Locale.US).format(Date())
-fun addDays(s:String,n:Int):String=try{val f=SimpleDateFormat("yyyy-MM-dd",Locale.US); val d=f.parse(s)!!; Calendar.getInstance().apply{time=d;add(Calendar.DATE,n)}.time.let{f.format(it)}}catch(_:Exception){s}
+fun addDays(s:String,n:Int):String=try{val f=SimpleDateFormat("yyyy-MM-dd",Locale.US); val d=f.parse(s)!!; Calendar.getInstance().apply{time=d;add(Calendar.DATE,n)}.time.let{f.format(it)}}catch(_:Exception){today()}
